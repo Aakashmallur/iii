@@ -1,0 +1,23 @@
+from tkinter import *
+window = Tk()
+window.title("Login System")
+window.geometry("300x180")
+window.config(bg="lightpink")
+Label(window, text="username").grid(row=0, column=0, padx=10, pady=10)
+Label(window, text="Password").grid(row=1, column=0, padx=10, pady=10)
+username_entry = Entry(window, width=20)
+username_entry.grid(row=0, column=1, padx=10, pady=10)
+password_entry = Entry(window, width=20, show="*")
+password_entry.grid(row=1, column=1, padx=10, pady=10)
+def login():
+    username = username_entry.get()
+    password = password_entry.get()
+    print("Username: ", username)
+    print("Password: ", password)
+def Cancel():
+    window.destroy()
+login_btn = Button(window, text="Login", bg="lightgreen", width=10, command = login)
+login_btn.grid(row=2, column=0, padx=10, pady=20)
+cancel_btn = Button(window, text = "cancel", bg="salmon", width=10, command=Cancel)
+cancel_btn.grid(row=2, column=1, padx=10, pady=20)
+window.mainloop()
